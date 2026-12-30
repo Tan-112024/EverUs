@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128" fill="none">
+  <title>EverUs · 岁岁与你</title>
+  <defs>
+    <linearGradient id="sky" x1="24" y1="0" x2="94" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A1934"/><stop offset=".57" stop-color="#16213F"/><stop offset="1" stop-color="#42304A"/>
+    </linearGradient>
+    <linearGradient id="silk" x1="53" y1="27" x2="67" y2="105" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE5BA"/><stop offset=".46" stop-color="#FFBD97"/><stop offset="1" stop-color="#F77F79"/>
+    </linearGradient>
+    <linearGradient id="comet" x1="101" y1="46" x2="64" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF3C9"/><stop offset=".56" stop-color="#FFD9AB"/><stop offset="1" stop-color="#FF9B80"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#sky)"/>
+  <path fill="url(#silk)" d="M76 38.2C65.5 45.4 58.2 55.2 53.6 69c.5-7.4 2.2-14.8 5.3-21.2C48.4 32.9 27 37 27 55c0 16.5 22.4 31.1 35.4 45.2l-2.5 6.7C45 91.9 17 78.1 17 55.1c0-26.9 31.2-35.3 46.6-14.8 4.4-2.4 8.6-3.2 12.4-2.1Z"/>
+  <path fill="url(#comet)" d="M58.5 106.9c7.3-23.2 17.7-40.4 32.4-50.6-6.8 8.2-12.1 17-16.8 27.9 19.8-14.5 28.5-23.9 32.5-35.1 5.8 17.8-20 34.9-32.1 45-5.6 4.7-9.6 9.1-12.4 12.8-.9 1.3-2.9 1.3-3.6 0Z"/>
+  <path fill="#FFE8B8" d="M94 13c2.8 15.5 5.4 18.2 19.6 21.2C99.4 36.4 96.8 39 94 54c-2.2-15-5-17.6-19-19.8C89 31 91.8 28.5 94 13Z"/>
+  <circle cx="72" cy="22" r="2.6" fill="#FFEAC3"/>
+</svg>

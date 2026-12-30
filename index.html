@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>EverUs · 岁岁与你</title>
+  <meta name="apple-mobile-web-app-title" content="EverUs">
+  <meta name="application-name" content="EverUs">
+  <meta name="description" content="把这一年放给你看。和喜欢的人一起等零点、看烟花，把照片放进一首歌里。">
+  <link rel="icon" href="assets/everus.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="home">
+  <svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M11 4 5.8 8.5H2.7v7h3.1L11 20ZM15 8a6 6 0 0 1 0 8M18.2 4.8a10 10 0 0 1 0 14.4"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M11 4 5.8 8.5H2.7v7h3.1L11 20ZM16 9.2l5.5 5.6M21.5 9.2 16 14.8"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m0 6h-5v5M4 15h5v5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.8 4.6a1.65 1.65 0 0 1 2.5-1.4l12 7.4a1.65 1.65 0 0 1 0 2.8l-12 7.4a1.65 1.65 0 0 1-2.5-1.4Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="skip" viewBox="0 0 24 24"><path d="M4 4v16l12-8ZM20 4v16"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 2 2 5-5 5 5"/></symbol>
+    <symbol id="film" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4Z"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m16 4 4 4m-1-6 3 3L8 19l-5 1 1-5Z"/></symbol>
+    <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 5v5h5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></symbol>
+  </svg>
+
+  <main id="stage">
+    <canvas id="fireworks"></canvas>
+    <section id="clock" aria-label="跨年翻页钟">
+      <time></time>
+      <div class="faces" role="timer" aria-live="off">
+        <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+      </div>
+      <div id="yearLabel">
+        <h1>- 2026跨年倒计时 -</h1>
+        <img src="assets/2027.webp" alt="2027">
+      </div>
+      <div class="quote">
+        <p id="before">—我们珍惜最好的彼此 来年依旧春和景明—</p>
+        <p id="after">2027 ｜ 新的一年，愿我们都成为幸福的有钱人</p>
+        <p lang="en">Cherish the romantic universe and the daily life.</p>
+      </div>
+    </section>
+    <div id="recap">
+      <canvas id="filmCanvas"></canvas>
+      <video id="movie" playsinline webkit-playsinline preload="auto"></video>
+      <section id="titleCard" class="center">
+        <p class="en">A year to remember</p>
+        <strong>2026</strong><p class="ornament">回望这一年</p>
+      </section>
+    </div>
+    <div id="dawn" class="backdrop"></div>
+    <section id="endTitle" class="center">
+      <div class="yearLine"><i></i><strong>2027</strong><i></i></div>
+      <h2 class="journey"><img src="assets/journey.png" alt="新征途"></h2>
+      <p class="en" lang="en">A new journey</p>
+      <p id="wishText"></p>
+    </section>
+
+  </main>
+
+  <header class="chrome">
+    <div class="signature" aria-label="EverUs · 岁岁与你">
+      <img src="assets/everus.svg" alt="">
+      <span>Ever<em>Us</em></span><small>岁岁与你</small>
+    </div>
+    <button id="exit" class="glass" hidden><svg><use href="#close"/></svg><span>退出预演</span></button>
+    <div class="icons">
+      <button id="sound" class="glass circle" title="开启声音" aria-label="开启声音"><svg><use href="#mute"/></svg></button>
+      <button id="full" class="glass circle" title="全屏" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <footer class="chrome">
+    <button id="editMem" aria-haspopup="dialog">
+      <span id="stack" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="details"><span>2026 年度回忆 <svg><use href="#edit"/></svg></span><small id="status">添加照片或视频</small></span>
+    </button>
+    <button id="preview" class="gold"><svg><use href="#play"/></svg><span>预演跨年</span></button>
+  </footer>
+  <div class="chrome" id="transport" hidden>
+    <button class="circle" id="pausePlay" title="暂停" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+    <span id="chapter"></span>
+    <div id="track"><i></i></div>
+    <button class="circle" id="next" title="下一幕" aria-label="下一幕"><svg><use href="#skip"/></svg></button>
+  </div>
+  <button id="replay" class="glass chrome" hidden><svg><use href="#repeat"/></svg>再看一次</button>
+  <button id="resume" class="glass" hidden><svg><use href="#play"/></svg><span>轻点播放视频</span></button>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <div class="head">
+      <h2 id="editTitle">2026 年度回忆</h2>
+      <button class="circle" id="cancel" aria-label="取消并关闭"><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="fields">
+      <div class="mediaFields">
+        <p class="tip">等烟花落下，把这一年放给你看。</p>
+        <div class="pickers">
+          <button id="pickPhotos"><svg><use href="#photo"/></svg><span>添加照片</span></button>
+          <button id="pickVideo"><svg><use href="#film"/></svg><span>选择视频</span></button>
+        </div>
+        <input type="file" hidden id="photos" accept="image/*,.heic,.heif" multiple>
+        <input type="file" hidden id="videoFile" accept="video/*,.mov,.m4v,.mp4">
+        <div class="line"><b id="count"></b><button class="text" id="restore">恢复示例</button></div>
+        <div id="strip"></div>
+        <div id="reorder" hidden>
+          <span id="current"></span><button class="text" id="earlier">前移</button><button class="text" id="later">后移</button><button class="text" id="remove">移除</button>
+        </div>
+        <div id="notice" role="status" hidden></div>
+      </div>
+      <div id="photoOptions">
+        <div class="line musicHeading">
+          <b>音乐卡点</b><span id="length"></span>
+          <button class="text" id="pickMusic" title="从本机选择 MP3、M4A、WAV 等音频">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17.5V5.8L20 3v12M9 10l11-2.8"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>
+            <span>导入音乐</span>
+          </button>
+        </div>
+        <input id="musicFile" type="file" hidden accept="audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg,.aif,.aiff">
+        <div id="pace" role="group" aria-label="配乐">
+          <button data-value="fast">动感快切</button><button data-value="gentle">温柔钢琴</button>
+          <button data-value="custom" hidden>我的音乐</button>
+        </div>
+        <p id="musicStatus" role="status" hidden></p>
+        <div id="musicPanel" hidden>
+          <div class="songMeta"><span id="songName"></span><span id="songBpm"></span><button id="clearMusic" class="text" aria-label="移除导入的音乐">移除</button></div>
+          <div id="musicWave">
+            <div id="musicSelection"></div>
+            <div id="waveBars"></div>
+            <i id="peakMarker"></i>
+            <input type="range" id="peakTime" min="0" step="0.1" aria-label="调整高潮时间">
+          </div>
+          <div class="songTimes"><span id="songRange"></span><span id="songPeak"></span><button id="autoPeak" class="text" hidden>恢复自动</button></div>
+          <div id="songMode" role="group" aria-label="音乐播放范围">
+            <button id="smartClip">智能选段</button><button id="fullSong">播放整首</button>
+          </div>
+        </div>
+        <p class="help" id="paceHint"></p>
+      </div>
+      <div class="messageFields">
+        <p class="help" id="movieHint" hidden>全屏放映，保留视频原声。推荐使用 H.264 编码的 MP4。</p>
+        <div class="line"><label for="wish">2027 新征途 · 片尾寄语</label></div>
+        <input id="wish" type="text" maxlength="48" autocomplete="off" placeholder="写一句想对未来说的话">
+        <p class="help privacy"><svg><use href="#lock"/></svg>素材仅保存在此浏览器，设备之间不会同步。</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="glass" id="watch"><svg><use href="#play"/></svg>预览回顾</button>
+      <button class="gold" id="save">保存</button>
+    </div>
+  </dialog>
+  <audio id="piano" src="assets/first-light.mp3" preload="none"></audio>
+  <audio id="midnight" src="assets/midnight.mp3" preload="none"></audio>
+  <audio id="bloom" src="assets/bloom.mp3" preload="none"></audio>
+  <audio id="pop" src="assets/flashback.mp3" preload="none"></audio>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
