@@ -95,13 +95,24 @@ function apply(value) {
   })
   setMovie(value)
 }
-$('editMem').disabled = true
-loadMedia().then(value => {
-  if (value) {
-    value.prefs ||= {pace:'fast',wish:defaultWish}
-    apply(value)
-  }
-}).catch(error => notify(error.message)).finally(() => { $('editMem').disabled = false })
+// The preview proxy shares an origin with other repositories. Never open
+// personal storage or offer file imports there.
+const memories = $('editMem')
+if (['raw.githack.com', 'rawcdn.githack.com'].includes(location.hostname)) {
+  memories.removeAttribute('aria-haspopup')
+  memories.querySelector('.details span').textContent = '2026 年度回忆'
+  $('status').textContent = '示例相册 · 下载离线版'
+  memories.onclick = () => window.open('https://github.com/Tan-112024/EverUs/releases/latest', '_blank', 'noopener,noreferrer')
+} else {
+  memories.disabled = true
+  memories.onclick = () => editor.open(record)
+  loadMedia().then(value => {
+    if (value) {
+      value.prefs ||= {pace:'fast',wish:defaultWish}
+      apply(value)
+    }
+  }).catch(error => notify(error.message)).finally(() => { memories.disabled = false })
+}
 
 function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement || body.classList.contains('immersive')) }
 function fullUI() {
@@ -336,7 +347,6 @@ function next(manual=true) {
 }
 $('next').onclick = next
 $('pausePlay').onclick = pausePlay
-$('editMem').onclick = () => editor.open(record)
 $('preview').onclick = () => startShow('preview',record)
 $('exit').onclick = exitShow
 $('replay').onclick = () => startShow(mode==='watch' ? 'watch' : 'preview', showRecord)

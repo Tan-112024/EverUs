@@ -1,8 +1,8 @@
 # 岁岁与你 · 放映指南
 
-[打开 EverUs](https://tan-112024.github.io/EverUs/)　·　[返回首页](../README.md)
+[试看示例](https://raw.githack.com/Tan-112024/EverUs/main/sites/everus/dist/index.html)　·　[GitHub Pages 完整版](https://tan-112024.github.io/EverUs/)　·　[返回首页](../README.md)
 
-第一次打开，先点「预演跨年」。内置的 31 张照片会跟随音乐从慢到快切换。移动鼠标或轻点屏幕，随时唤出控制按钮。
+示例页只播放内置素材。首次访问，轻点「Open the page」，再点「预演跨年」。内置的 31 张照片会跟随音乐从慢到快切换。移动鼠标或轻点屏幕，随时唤出控制按钮。
 
 ## 准备你的相册
 

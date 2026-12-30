@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://tan-112024.github.io/EverUs/"><img src="docs/brand/cover.jpg" width="100%" alt="EverUs · 岁岁与你。把这一年放给你看。"></a>
+  <a href="https://raw.githack.com/Tan-112024/EverUs/main/sites/everus/dist/index.html"><img src="docs/brand/cover.jpg" width="100%" alt="EverUs · 岁岁与你。把这一年放给你看。"></a>
 </p>
 
 <p align="center">
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://tan-112024.github.io/EverUs/"><strong>在线预演</strong></a>　·　
+  <a href="https://raw.githack.com/Tan-112024/EverUs/main/sites/everus/dist/index.html"><strong>试看示例</strong></a>　·　
   <a href="https://github.com/Tan-112024/EverUs/releases/latest/download/EverUs.html">下载离线版</a>　·　
   <a href="https://github.com/Tan-112024/EverUs/releases/latest/download/EverUs-Preview.mp4">56 秒短片</a>　·　
   <a href="docs/guide.md">使用指南</a>
@@ -18,9 +18,11 @@
 **EverUs · 岁岁与你** 是一场只属于你们的跨年放映。零点，烟花在翻页钟后绽放。烟花落下，一首歌带你们重看这一年。
 
 <p align="center">
-  <a href="https://tan-112024.github.io/EverUs/"><img width="49%" src="docs/midnight.webp" alt="从 23 点 59 分 58 秒到零点烟花的动态预览"></a>
+  <a href="https://raw.githack.com/Tan-112024/EverUs/main/sites/everus/dist/index.html"><img width="49%" src="docs/midnight.webp" alt="从 23 点 59 分 58 秒到零点烟花的动态预览"></a>
   <a href="previews/dawn.jpg"><img width="49%" src="previews/dawn.jpg" alt="日出时分，2027 新征途"></a>
 </p>
+
+示例由 [raw.githack.com](https://raw.githack.com/) 转发，首次打开请点 **Open the page**。制作自己的相册，请使用[离线版](https://github.com/Tan-112024/EverUs/releases/latest/download/EverUs.html)或 [GitHub Pages](https://tan-112024.github.io/EverUs/) 完整版。
 
 ### 留一张合照，放在最后
 
