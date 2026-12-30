@@ -1,0 +1,18 @@
+{
+  "name": "everus",
+  "version": "1.0.0",
+  "description": "岁岁与你 · 把这一年放给你看。",
+  "homepage": "https://tan-112024.github.io/EverUs/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tan-112024/EverUs.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 tools/serve.py",
+    "test": "node qa/score.mjs && node qa/remix.mjs",
+    "test:audio": "node qa/analyze.mjs",
+    "offline": "node make-offline.mjs"
+  }
+}

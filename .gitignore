@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+node_modules/
+.openai/
+originals/
+releases/
+*.local
+.env*
+/*.html
+/*.mp4
+/previews/*.mp4
+/previews/*.wav
+/previews/*.mp3
